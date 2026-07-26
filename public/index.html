@@ -18,7 +18,6 @@ tailwind.config = {
     extend: {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
       },
       colors: {
         brand: {
@@ -36,57 +35,94 @@ tailwind.config = {
           400:'#fbbf24',500:'#F59E0B',600:'#d97706',700:'#b45309',
           800:'#92400e',900:'#78350f',
         },
-        obsidian:'#0F172A',
-        ice:'#F8FAFC',
       },
       animation: {
+        'fade-up':'fadeUp 0.6s ease-out forwards',
+        'slide-in':'slideIn 0.4s ease-out forwards',
         'float':'float 6s ease-in-out infinite',
-        'pulse-glow':'pulse-glow 2s ease-in-out infinite',
-        'fade-in-up':'fadeInUp 0.6s ease-out forwards',
-        'slide-in-right':'slideInRight 0.4s ease-out forwards',
       },
       keyframes: {
-        float:{'0%,100%':{transform:'translateY(0px)'},'50%':{transform:'translateY(-10px)'}},
-        'pulse-glow':{'0%,100%':{boxShadow:'0 0 20px rgba(37,99,235,0.2)'},'50%':{boxShadow:'0 0 40px rgba(37,99,235,0.5)'}},
-        fadeInUp:{'0%':{opacity:'0',transform:'translateY(30px)'},'100%':{opacity:'1',transform:'translateY(0)'}},
-        slideInRight:{'0%':{transform:'translateX(100%)'},'100%':{transform:'translateX(0)'}},
+        fadeUp:{'0%':{opacity:'0',transform:'translateY(20px)'},'100%':{opacity:'1',transform:'translateY(0)'}},
+        slideIn:{'0%':{transform:'translateX(100%)'},'100%':{transform:'translateX(0)'}},
+        float:{'0%,100%':{transform:'translateY(0px)'},'50%':{transform:'translateY(-8px)'}},
       }
     }
   }
 }
 </script>
 <style>
-:root{--glass-bg:rgba(255,255,255,0.7);--glass-border:rgba(255,255,255,0.2);--glass-shadow:rgba(0,0,0,0.05)}
-.dark{--glass-bg:rgba(15,23,42,0.8);--glass-border:rgba(255,255,255,0.08);--glass-shadow:rgba(0,0,0,0.3)}
-.glass{background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:0 8px 32px var(--glass-shadow);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.glass-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:1.25rem;box-shadow:0 4px 24px var(--glass-shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.hero-gradient-light{background:linear-gradient(135deg,#eff6ff 0%,#f0fdfa 50%,#ecfeff 100%)}
-.card-grad-1{background:linear-gradient(135deg,#eff6ff,#ffffff)}
-.card-grad-2{background:linear-gradient(135deg,#f0fdfa,#ffffff)}
-.card-grad-3{background:linear-gradient(135deg,#fffbeb,#ffffff)}
-.card-grad-4{background:linear-gradient(135deg,#f5f3ff,#ffffff)}
-.dark .card-grad-1{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.dark .card-grad-2{background:linear-gradient(135deg,#134e4a22,#0f172a)}
-.dark .card-grad-3{background:linear-gradient(135deg,#451a0322,#0f172a)}
-.dark .card-grad-4{background:linear-gradient(135deg,#1e1b4b22,#0f172a)}
-.stat-num{background:linear-gradient(135deg,#2563EB,#0D9488);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.service-card:hover .svc-icon{transform:scale(1.1) rotate(-5deg);transition:transform 0.3s ease}
-.svc-icon{transition:transform 0.3s ease}
-::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:100px}
-.dark ::-webkit-scrollbar-thumb{background:#475569}
-html{scroll-behavior:smooth}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.filter-active{background:linear-gradient(135deg,#2563EB,#0D9488)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 4px 16px rgba(37,99,235,0.25)}
+:root {
+  --gbg: rgba(255,255,255,0.82);
+  --gbd: rgba(255,255,255,0.3);
+  --gsh: rgba(0,0,0,0.06);
+}
+.dark {
+  --gbg: rgba(15,23,42,0.88);
+  --gbd: rgba(255,255,255,0.1);
+  --gsh: rgba(0,0,0,0.4);
+}
+.glass { background:var(--gbg); border:1px solid var(--gbd); box-shadow:0 8px 32px var(--gsh); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+.glass-card { background:var(--gbg); border:1px solid var(--gbd); border-radius:1.25rem; box-shadow:0 4px 24px var(--gsh); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+.hero-bg { background:linear-gradient(135deg, #eff6ff 0%, #f0fdfa 40%, #ecfeff 100%); }
+.dark .hero-bg { background:linear-gradient(135deg, #0f172a 0%, #0f1d2e 40%, #0f172a 100%); }
+.bg-section { background:#ffffff; }
+.dark .bg-section { background:#0f172a; }
+.bg-alt { background:linear-gradient(135deg, #eff6ff 0%, #f0fdfa 40%, #ecfeff 100%); }
+.dark .bg-alt { background:linear-gradient(135deg, #0f172a 0%, #0c1a2b 40%, #0f172a 100%); }
+
+.grad-brand { background:linear-gradient(135deg, #2563EB, #0D9488); }
+.grad-brand-text { background:linear-gradient(135deg, #2563EB, #0D9488); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.grad-teal { background:linear-gradient(135deg, #0D9488, #06B6D4); }
+.grad-amber { background:linear-gradient(135deg, #F59E0B, #EA580C); }
+.grad-purple { background:linear-gradient(135deg, #7C3AED, #A855F7); }
+
+.glow-brand { box-shadow:0 4px 20px rgba(37,99,235,0.3); }
+.glow-teal { box-shadow:0 4px 20px rgba(13,148,136,0.3); }
+.glow-amber { box-shadow:0 4px 20px rgba(245,158,11,0.3); }
+
+.hero-badge { background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); }
+.dark .hero-badge { background:rgba(16,185,129,0.18); border:1px solid rgba(16,185,129,0.35); }
+
+.filter-active { background:linear-gradient(135deg,#2563EB,#0D9488)!important; color:#fff!important; border-color:transparent!important; box-shadow:0 4px 16px rgba(37,99,235,0.3); }
+
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:100px; }
+.dark ::-webkit-scrollbar-thumb { background:#475569; }
+html { scroll-behavior:smooth; }
+
+.reveal { opacity:1; transform:translateY(0); }
+@media (min-width:768px) {
+  .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.5s ease,transform 0.5s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+}
+
+.pet-img { object-fit:cover; width:100%; height:100%; border-radius:inherit; }
+
+.service-card:hover { transform:translateY(-4px); }
+.service-card:hover .svc-icon-wrap { transform:scale(1.08) rotate(-3deg); }
+.svc-icon-wrap { transition:all 0.3s ease; }
+.service-card { transition:all 0.3s ease; }
+
+.tag { display:inline-flex; align-items:center; padding:0.25rem 0.75rem; border-radius:9999px; font-size:0.7rem; font-weight:600; letter-spacing:0.05em; }
+
+/* why-us bento grid cards — dark mode */
+.dark .whyus-card-1 { background:linear-gradient(145deg,#1e293b,#172033)!important; border-color:rgba(37,99,235,0.15)!important; }
+.dark .whyus-card-2 { background:linear-gradient(145deg,#0f2e2a,#172033)!important; border-color:rgba(13,148,136,0.15)!important; }
+.dark .whyus-card-3 { background:linear-gradient(145deg,#2a1f0e,#172033)!important; border-color:rgba(245,158,11,0.15)!important; }
+.dark .whyus-card-4 { background:linear-gradient(145deg,#1e1b3a,#172033)!important; border-color:rgba(124,58,237,0.15)!important; }
+.dark .whyus-card-1 h3,.dark .whyus-card-2 h3,.dark .whyus-card-3 h3,.dark .whyus-card-4 h3 { color:#f1f5f9!important; }
+.dark .whyus-card-1 p,.dark .whyus-card-2 p,.dark .whyus-card-3 p,.dark .whyus-card-4 p { color:#cbd5e1!important; }
+.dark .whyus-card-1 .tag,.dark .whyus-card-2 .tag,.dark .whyus-card-3 .tag,.dark .whyus-card-4 .tag { background:rgba(255,255,255,0.08)!important; color:#94a3b8!important; }
 </style>
 </head>
-<body class="bg-ice dark:bg-obsidian text-slate-800 dark:text-slate-200 min-h-screen font-sans transition-colors duration-300">
+<body class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 min-h-screen font-sans transition-colors duration-300">
+
+<!-- HEADER -->
 <header class="glass fixed top-0 left-0 right-0 z-50 px-4 py-3">
   <div class="max-w-7xl mx-auto flex items-center justify-between">
     <a href="#" class="flex items-center gap-2.5 group">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-teal-500 flex items-center justify-center shadow-lg shadow-brand-500/25 group-hover:shadow-brand-500/40 transition-shadow">
+      <div class="w-10 h-10 rounded-xl grad-brand flex items-center justify-center glow-brand group-hover:shadow-brand-500/40 transition-shadow">
         <i data-lucide="paw-print" class="w-5 h-5 text-white"></i>
       </div>
       <div>
@@ -94,71 +130,77 @@ html{scroll-behavior:smooth}
         <span class="text-[10px] text-brand-500 dark:text-brand-400 font-semibold tracking-widest uppercase">Veterinary Clinic</span>
       </div>
     </a>
-    <nav class="hidden lg:flex items-center gap-1">
-      <a href="#services" class="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-all">Services</a>
-      <a href="#doctor" class="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-all">Doctor</a>
-      <a href="#testimonials" class="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-all">Reviews</a>
-      <a href="#contact" class="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-all">Contact</a>
+    <nav class="hidden lg:flex items-center gap-2">
+      <a href="#services" class="px-3.5 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/30 transition-all">Services</a>
+      <a href="#whyus" class="px-3.5 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/30 transition-all">Why Us</a>
+      <a href="#doctor" class="px-3.5 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/30 transition-all">Doctor</a>
+      <a href="#testimonials" class="px-3.5 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/30 transition-all">Reviews</a>
+      <a href="#contact" class="px-3.5 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/30 transition-all">Contact</a>
     </nav>
     <div class="flex items-center gap-2">
-      <button id="themeToggle" class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Toggle theme">
-        <i data-lucide="sun" class="w-4.5 h-4.5 hidden dark:block"></i>
-        <i data-lucide="moon" class="w-4.5 h-4.5 block dark:hidden"></i>
+      <button id="themeToggle" class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 transition-colors" aria-label="Toggle theme">
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
       </button>
-      <a href="https://wa.me/918839967101?text=Hi%20Dr.%20Rajnish,%20I%20would%20like%20to%20book%20an%20appointment%20for%20my%20pet..." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-brand-500 to-teal-500 text-white text-sm font-semibold rounded-xl shadow-lg shadow-brand-500/20 hover:shadow-brand-500/40 hover:-translate-y-0.5 transition-all">
+      <a href="https://wa.me/918839967101?text=Hi%20Dr.%20Rajnish,%20I%20would%20like%20to%20book%20an%20appointment%20for%20my%20pet..." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 grad-brand text-white text-sm font-semibold rounded-xl glow-brand hover:shadow-brand-500/40 hover:-translate-y-0.5 transition-all">
         <i data-lucide="calendar-plus" class="w-4 h-4"></i> Book Appointment
       </a>
-      <button id="mobileMenuBtn" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+      <button id="mobileMenuBtn" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors">
         <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
     </div>
   </div>
 </header>
+
+<!-- MOBILE DRAWER -->
 <div id="mobileDrawer" class="fixed inset-0 z-[60] hidden">
   <div id="drawerOverlay" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
-  <div class="absolute right-0 top-0 bottom-0 w-72 bg-white dark:bg-slate-900 shadow-2xl p-6 animate-slide-in-right">
+  <div class="absolute right-0 top-0 bottom-0 w-72 bg-white dark:bg-slate-900 shadow-2xl p-6 animate-slide-in">
     <div class="flex justify-between items-center mb-8">
       <span class="font-bold text-lg text-slate-900 dark:text-white">Menu</span>
-      <button id="closeDrawer" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <button id="closeDrawer" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <nav class="flex flex-col gap-1">
-      <a href="#services" class="drawer-link px-4 py-3 rounded-xl font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/20 hover:text-brand-600 transition-all">Services</a>
-      <a href="#doctor" class="drawer-link px-4 py-3 rounded-xl font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/20 hover:text-brand-600 transition-all">Doctor</a>
-      <a href="#testimonials" class="drawer-link px-4 py-3 rounded-xl font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/20 hover:text-brand-600 transition-all">Reviews</a>
-      <a href="#contact" class="drawer-link px-4 py-3 rounded-xl font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/20 hover:text-brand-600 transition-all">Contact</a>
+      <a href="#services" class="drawer-link px-4 py-3.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:text-brand-600 transition-all">Services</a>
+      <a href="#whyus" class="drawer-link px-4 py-3.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:text-brand-600 transition-all">Why Us</a>
+      <a href="#doctor" class="drawer-link px-4 py-3.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:text-brand-600 transition-all">Doctor</a>
+      <a href="#testimonials" class="drawer-link px-4 py-3.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:text-brand-600 transition-all">Reviews</a>
+      <a href="#contact" class="drawer-link px-4 py-3.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:text-brand-600 transition-all">Contact</a>
     </nav>
-    <div class="mt-8 pt-6 border-t dark:border-slate-700">
-      <a href="https://wa.me/918839967101?text=Hi%20Dr.%20Rajnish,%20I%20would%20like%20to%20book%20an%20appointment%20for%20my%20pet..." target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full px-5 py-3 bg-gradient-to-r from-brand-500 to-teal-500 text-white font-semibold rounded-xl shadow-lg"><i data-lucide="calendar-plus" class="w-4 h-4"></i> Book Appointment</a>
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
+      <a href="https://wa.me/918839967101?text=Hi%20Dr.%20Rajnish,%20I%20would%20like%20to%20book%20an%20appointment%20for%20my%20pet..." target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full px-5 py-3.5 grad-brand text-white font-semibold rounded-xl glow-brand"><i data-lucide="calendar-plus" class="w-4 h-4"></i> Book Appointment</a>
     </div>
   </div>
-</div><section class="pt-28 pb-16 md:pt-36 md:pb-24 px-4 hero-gradient-light dark:bg-obsidian transition-colors">
+</div><!-- HERO -->
+<section class="pt-28 pb-16 md:pt-36 md:pb-24 px-4 hero-bg transition-colors">
   <div class="max-w-7xl mx-auto">
     <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <!-- LEFT -->
       <div class="space-y-6 reveal">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-sm font-semibold border border-emerald-200 dark:border-emerald-800">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full hero-badge text-emerald-700 dark:text-emerald-300 text-sm font-semibold">
           <span class="relative flex h-2.5 w-2.5">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
           Open 24/7 &bull; Emergency &amp; Routine Care
         </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
           Gentle, Precise &amp;<br>
-          <span class="stat-num">Loving Care</span><br>
+          <span class="grad-brand-text">Loving Care</span><br>
           for Your Fur Babies
         </h1>
-        <p class="text-lg text-slate-600 dark:text-slate-300 max-w-lg leading-relaxed">
-          Trusted by 240+ pet parents in Indore. Expert veterinary care led by 
-          <strong class="text-slate-900 dark:text-white">Dr. Rajnish Shrivastava</strong> — 
-          with compassion, precision, and round-the-clock dedication.
+        <p class="text-lg text-slate-600 dark:text-slate-300 max-w-lg leading-relaxed font-medium">
+          Trusted by <strong class="text-slate-900 dark:text-white">240+ pet parents</strong> in Indore. Expert care by 
+          <strong class="text-brand-600 dark:text-brand-400">Dr. Rajnish Shrivastava</strong> — 
+          compassion, precision &amp; round-the-clock dedication.
         </p>
         <div class="space-y-3 pt-2">
-          <div class="flex items-center gap-3"><i data-lucide="shield-check" class="w-5 h-5 text-teal-500 flex-shrink-0"></i><span class="text-sm font-medium text-slate-700 dark:text-slate-300">Parvo &amp; Infectious Disease Specialists</span></div>
-          <div class="flex items-center gap-3"><i data-lucide="scissors" class="w-5 h-5 text-teal-500 flex-shrink-0"></i><span class="text-sm font-medium text-slate-700 dark:text-slate-300">Major &amp; Minor Surgery</span></div>
-          <div class="flex items-center gap-3"><i data-lucide="microscope" class="w-5 h-5 text-teal-500 flex-shrink-0"></i><span class="text-sm font-medium text-slate-700 dark:text-slate-300">In-House Diagnostics &amp; Blood Tests</span></div>
+          <div class="flex items-center gap-3"><div class="w-6 h-6 rounded-lg bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center flex-shrink-0"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-teal-600 dark:text-teal-400"></i></div><span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Parvo &amp; Infectious Disease Specialists</span></div>
+          <div class="flex items-center gap-3"><div class="w-6 h-6 rounded-lg bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center flex-shrink-0"><i data-lucide="scissors" class="w-3.5 h-3.5 text-teal-600 dark:text-teal-400"></i></div><span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Major &amp; Minor Surgery</span></div>
+          <div class="flex items-center gap-3"><div class="w-6 h-6 rounded-lg bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center flex-shrink-0"><i data-lucide="microscope" class="w-3.5 h-3.5 text-teal-600 dark:text-teal-400"></i></div><span class="text-sm font-semibold text-slate-700 dark:text-slate-300">In-House Diagnostics &amp; Blood Tests</span></div>
         </div>
         <div class="flex flex-wrap gap-3 pt-3">
-          <a href="https://wa.me/918839967101?text=Hi%20Dr.%20Rajnish,%20I%20would%20like%20to%20book%20an%20appointment%20for%20my%20pet..." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-xl shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:-translate-y-0.5 transition-all">
+          <a href="https://wa.me/918839967101?text=Hi%20Dr.%20Rajnish,%20I%20would%20like%20to%20book%20an%20appointment%20for%20my%20pet..." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 bg-green-600 text-white font-semibold rounded-xl shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:-translate-y-0.5 transition-all">
             <i data-lucide="message-circle" class="w-5 h-5"></i> Book via WhatsApp
           </a>
           <a href="tel:+918839967101" class="inline-flex items-center gap-2 px-6 py-3.5 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-semibold rounded-xl hover:border-brand-500 dark:hover:border-brand-500 hover:-translate-y-0.5 transition-all">
@@ -166,142 +208,145 @@ html{scroll-behavior:smooth}
           </a>
         </div>
       </div>
-      <div class="reveal" style="transition-delay:0.15s">
-        <div class="grid grid-cols-2 gap-4">
-          <div class="col-span-2 glass-card p-6 flex flex-col items-center text-center bg-white/80 dark:bg-slate-800/80">
-            <div class="flex items-center gap-1 text-amber-500 mb-2">
-              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
-            </div>
-            <span class="stat-num text-5xl font-extrabold">4.9</span>
-            <span class="text-sm text-slate-500 dark:text-slate-400 mt-1">240+ Verified Reviews</span>
-            <div class="flex gap-3 mt-3">
-              <span class="text-xs px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400">Google</span>
-              <span class="text-xs px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400">Justdial</span>
-            </div>
+      <!-- RIGHT -->
+      <div class="reveal" style="transition-delay:0.12s">
+        <!-- Pet image card -->
+        <div class="glass-card overflow-hidden h-72 md:h-96 rounded-[1.5rem] mb-4 relative">
+          <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&h=760&fit=crop&crop=center" alt="Happy dog at vet clinic" class="pet-img" loading="eager" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div style="display:none" class="absolute inset-0 grad-brand flex items-center justify-center">
+            <i data-lucide="heart-pulse" class="w-20 h-20 text-white/60"></i>
           </div>
-          <div class="glass-card p-5 bg-gradient-to-br from-brand-50 to-white dark:from-brand-900/20 dark:to-slate-800/80 flex flex-col items-center text-center">
-            <i data-lucide="award" class="w-7 h-7 text-brand-500 mb-2"></i>
-            <span class="text-3xl font-extrabold text-slate-900 dark:text-white">6+</span>
-            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Years of<br>Excellence</span>
-          </div>
-          <div class="glass-card p-5 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-900/20 dark:to-slate-800/80 flex flex-col items-center text-center">
-            <i data-lucide="clock" class="w-7 h-7 text-emerald-500 mb-2"></i>
-            <span class="text-3xl font-extrabold text-slate-900 dark:text-white">24/7</span>
-            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Emergency<br>Available</span>
-          </div>
-          <div class="col-span-2 glass-card p-5 bg-gradient-to-r from-brand-500/5 to-teal-500/5 dark:from-brand-500/10 dark:to-teal-500/10">
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-sm font-semibold text-slate-900 dark:text-white">Need Immediate Help?</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">WhatsApp us for instant reply</p>
+          <div class="absolute bottom-4 left-4 right-4 glass-card p-3 rounded-xl flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="flex -space-x-2">
+                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center border-2 border-white dark:border-slate-800"><i data-lucide="dog" class="w-4 h-4 text-amber-600"></i></div>
+                <div class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center border-2 border-white dark:border-slate-800"><i data-lucide="cat" class="w-4 h-4 text-brand-600"></i></div>
+                <div class="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center border-2 border-white dark:border-slate-800"><span class="text-xs font-bold text-teal-600">+</span></div>
               </div>
-              <a href="https://wa.me/918839967101" target="_blank" rel="noopener" class="shrink-0 w-11 h-11 rounded-full bg-green-500 text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg shadow-green-500/30">
-                <i data-lucide="message-circle" class="w-5 h-5"></i>
-              </a>
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">240+ Happy Pets</span>
             </div>
+            <div class="flex items-center gap-1 text-amber-500">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200">4.9</span>
+            </div>
+          </div>
+        </div>
+        <!-- Stats row -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="glass-card p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl grad-brand flex items-center justify-center flex-shrink-0"><i data-lucide="award" class="w-5 h-5 text-white"></i></div>
+            <div><span class="text-xl font-extrabold text-slate-900 dark:text-white">6+</span><span class="text-xs text-slate-500 dark:text-slate-400 block">Years of Excellence</span></div>
+          </div>
+          <div class="glass-card p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl grad-teal flex items-center justify-center flex-shrink-0"><i data-lucide="clock" class="w-5 h-5 text-white"></i></div>
+            <div><span class="text-xl font-extrabold text-slate-900 dark:text-white">24/7</span><span class="text-xs text-slate-500 dark:text-slate-400 block">Emergency Available</span></div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</section>
-<section class="py-16 md:py-24 px-4 bg-white dark:bg-slate-900/50 transition-colors">
+</section><!-- WHY US BENTO -->
+<section id="whyus" class="py-16 md:py-24 px-4 bg-section transition-colors">
   <div class="max-w-7xl mx-auto">
     <div class="text-center mb-12 reveal">
       <span class="text-xs font-bold tracking-widest uppercase text-brand-500 dark:text-brand-400">Why Choose Us</span>
       <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mt-3 tracking-tight">Clinic You Can Trust</h2>
     </div>
-    <div class="grid md:grid-cols-4 gap-4 auto-rows-auto">
-      <div class="md:col-span-2 md:row-span-2 glass-card p-6 card-grad-1 flex flex-col justify-between reveal">
+    <div class="grid md:grid-cols-4 gap-4">
+      <div class="md:col-span-2 md:row-span-2 reveal overflow-hidden relative rounded-2xl border border-brand-100 dark:border-brand-900/30 whyus-card-1" style="background:linear-gradient(145deg,#eff6ff,#e0ecff);box-shadow:0 4px 24px rgba(37,99,235,0.08)">
+        <div class="p-6 relative z-10 h-full flex flex-col justify-between">
         <div>
-          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center mb-4 shadow-lg shadow-brand-500/20">
-            <i data-lucide="microscope" class="w-6 h-6 text-white"></i>
+          <div class="w-12 h-12 rounded-xl grad-brand flex items-center justify-center mb-4 glow-brand"><i data-lucide="microscope" class="w-6 h-6 text-white"></i></div>
+          <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">Precise Diagnostics</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-3 font-medium">In-house laboratory with advanced hematology analyzers, digital X-Ray, and rapid test kits. Accurate results within minutes.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag bg-white dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 shadow-sm">Blood Tests</span>
+            <span class="tag bg-white dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 shadow-sm">Digital X-Ray</span>
+            <span class="tag bg-white dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 shadow-sm">Rapid Test Kits</span>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Precise Diagnostics</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">In-house laboratory with advanced hematology analyzers, digital X-Ray, and rapid test kits. Get accurate results within minutes — not days.</p>
         </div>
-        <div class="flex flex-wrap gap-2 mt-4">
-          <span class="text-xs px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 font-medium">Blood Tests</span>
-          <span class="text-xs px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 font-medium">Digital X-Ray</span>
-          <span class="text-xs px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 font-medium">Rapid Test Kits</span>
         </div>
+        <div class="absolute -right-4 -bottom-4 w-32 h-32 opacity-[0.06] dark:opacity-[0.04]"><i data-lucide="microscope" class="w-full h-full text-brand-500"></i></div>
       </div>
-      <div class="glass-card p-6 card-grad-2 flex flex-col justify-between reveal" style="transition-delay:0.1s">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center mb-4 shadow-lg shadow-teal-500/20">
-            <i data-lucide="heart-pulse" class="w-6 h-6 text-white"></i>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Surgery &amp; Critical Care</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Major &amp; minor surgical procedures with sterile OT, advanced monitoring, and compassionate post-op recovery.</p>
+      <div class="reveal relative overflow-hidden rounded-2xl border border-teal-100 dark:border-teal-900/30 whyus-card-2" style="background:linear-gradient(145deg,#f0fdfa,#e0f7f4);box-shadow:0 4px 24px rgba(13,148,136,0.08);transition-delay:0.08s">
+        <div class="p-6 relative z-10">
+          <div class="w-12 h-12 rounded-xl grad-teal flex items-center justify-center mb-4 glow-teal"><i data-lucide="heart-pulse" class="w-6 h-6 text-white"></i></div>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">Surgery &amp;<br>Critical Care</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-medium">Sterile OT, advanced monitoring, compassionate post-op recovery.</p>
         </div>
+        <div class="absolute -right-3 -bottom-3 w-28 h-28 opacity-[0.06] dark:opacity-[0.04]"><i data-lucide="heart-pulse" class="w-full h-full text-teal-500"></i></div>
       </div>
-      <div class="glass-card p-6 card-grad-3 flex flex-col justify-between reveal" style="transition-delay:0.2s">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center mb-4 shadow-lg shadow-amber-500/20">
-            <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Gentle &amp; Sanitised</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Well-ventilated, regularly sanitised environment designed to keep your pets calm, safe, and infection-free.</p>
+      <div class="reveal relative overflow-hidden rounded-2xl border border-amber-100 dark:border-amber-900/30 whyus-card-3" style="background:linear-gradient(145deg,#fffbeb,#fff3d6);box-shadow:0 4px 24px rgba(245,158,11,0.08);transition-delay:0.16s">
+        <div class="p-6 relative z-10">
+          <div class="w-12 h-12 rounded-xl grad-amber flex items-center justify-center mb-4 glow-amber"><i data-lucide="sparkles" class="w-6 h-6 text-white"></i></div>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">Gentle &amp;<br>Sanitised</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-medium">Calm, safe, infection-free environment for your pets.</p>
         </div>
+        <div class="absolute -right-3 -bottom-3 w-28 h-28 opacity-[0.06] dark:opacity-[0.04]"><i data-lucide="sparkles" class="w-full h-full text-amber-500"></i></div>
       </div>
-      <div class="md:col-span-2 glass-card p-6 card-grad-4 flex md:flex-row flex-col items-start md:items-center gap-4 justify-between reveal" style="transition-delay:0.3s">
-        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center shadow-lg shadow-purple-500/20"><i data-lucide="banknote" class="w-6 h-6 text-white"></i></div>
+      <div class="md:col-span-2 reveal overflow-hidden rounded-2xl border border-purple-100 dark:border-purple-900/30 whyus-card-4" style="background:linear-gradient(145deg,#f5f3ff,#ede9fe);box-shadow:0 4px 24px rgba(124,58,237,0.08);transition-delay:0.24s">
+        <div class="p-6 flex md:flex-row flex-col items-start md:items-center gap-4 justify-between relative z-10">
+        <div class="w-12 h-12 rounded-xl grad-purple flex items-center justify-center" style="box-shadow:0 4px 20px rgba(124,58,237,0.3)"><i data-lucide="banknote" class="w-6 h-6 text-white"></i></div>
         <div class="flex-1">
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Affordable &amp; Transparent Pricing</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">High-quality vet care at honest, affordable rates. No hidden charges. Transparent billing with itemized receipts.</p>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">Affordable &amp; Transparent Pricing</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-medium">High-quality care at honest rates. No hidden charges. Itemized billing.</p>
         </div>
-        <a href="#contact" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 transition-colors">Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <a href="#contact" class="shrink-0 inline-flex items-center gap-2 text-sm font-bold text-brand-600 dark:text-brand-400 hover:text-brand-700 transition-colors">Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </div>
       </div>
     </div>
   </div>
-</section><section id="services" class="py-16 md:py-24 px-4 hero-gradient-light dark:bg-obsidian transition-colors">
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-16 md:py-24 px-4 bg-alt transition-colors">
   <div class="max-w-7xl mx-auto">
     <div class="text-center mb-10 reveal">
       <span class="text-xs font-bold tracking-widest uppercase text-brand-500 dark:text-brand-400">Our Services</span>
       <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mt-3 tracking-tight">Complete Pet Care Under One Roof</h2>
     </div>
     <div class="flex flex-wrap justify-center gap-2 mb-10 reveal" id="serviceFilters">
-      <button class="filter-btn filter-active px-5 py-2.5 rounded-full text-sm font-semibold transition-all" data-filter="all">All Services</button>
-      <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-300 dark:hover:border-brand-600 transition-all" data-filter="medical">Medical</button>
-      <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-300 dark:hover:border-brand-600 transition-all" data-filter="surgery">Surgery</button>
-      <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-300 dark:hover:border-brand-600 transition-all" data-filter="wellness">Wellness</button>
+      <button class="filter-btn filter-active px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200" data-filter="all">All Services</button>
+      <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600 hover:border-brand-400 dark:hover:border-brand-500 transition-all duration-200" data-filter="medical">Medical</button>
+      <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600 hover:border-brand-400 dark:hover:border-brand-500 transition-all duration-200" data-filter="surgery">Surgery</button>
+      <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600 hover:border-brand-400 dark:hover:border-brand-500 transition-all duration-200" data-filter="wellness">Wellness</button>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal" id="servicesGrid"></div>
   </div>
-</section>
-<section id="doctor" class="py-16 md:py-24 px-4 bg-white dark:bg-slate-900/50 transition-colors">
+</section><!-- DOCTOR -->
+<section id="doctor" class="py-16 md:py-24 px-4 bg-section transition-colors">
   <div class="max-w-5xl mx-auto">
-    <div class="glass-card p-8 md:p-12 reveal">
-      <div class="flex flex-col md:flex-row gap-8 items-center">
-        <div class="w-32 h-32 md:w-40 md:h-40 rounded-2xl bg-gradient-to-br from-brand-400 to-teal-500 flex items-center justify-center shadow-2xl shadow-brand-500/20 flex-shrink-0">
-          <i data-lucide="stethoscope" class="w-16 h-16 text-white"></i>
+    <div class="glass-card p-0 md:p-0 reveal overflow-hidden rounded-[1.5rem]">
+      <div class="flex flex-col md:flex-row">
+        <div class="md:w-2/5 h-72 md:h-auto relative overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=500&h=600&fit=crop&crop=face" alt="Veterinarian with dog" class="pet-img" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div style="display:none" class="absolute inset-0 grad-brand flex items-center justify-center">
+            <i data-lucide="stethoscope" class="w-24 h-24 text-white/40"></i>
+          </div>
         </div>
-        <div class="flex-1 text-center md:text-left">
+        <div class="md:w-3/5 p-8 md:p-10 flex flex-col justify-center">
           <span class="text-xs font-bold tracking-widest uppercase text-brand-500 dark:text-brand-400">Lead Veterinary Physician</span>
           <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tracking-tight">Dr. Rajnish Shrivastava</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium">Veterinary Physician &amp; Surgeon</p>
-          <p class="text-slate-600 dark:text-slate-300 mt-4 leading-relaxed max-w-2xl">
-            With <strong>6+ years of hands-on clinical expertise</strong>, Dr. Rajnish is known for his 
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 font-semibold">Veterinary Physician &amp; Surgeon</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+            With <strong class="text-slate-900 dark:text-white">6+ years of clinical expertise</strong>, Dr. Rajnish is known for his 
             <strong class="text-brand-600 dark:text-brand-400">patient-first philosophy</strong> and gentle approach. 
-            He has successfully treated hundreds of critical Parvo virus cases, performed complex surgeries, 
-            and built a reputation as Indore's most trusted veterinary physician. His commitment to 
-            <em>affordable, accessible, and compassionate</em> pet care defines every interaction at Pet's Mate.
+            He has successfully treated hundreds of critical Parvo cases, performed complex surgeries, 
+            and built a reputation as Indore's most trusted vet.
           </p>
-          <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
-            <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="badge-check" class="w-4 h-4 text-teal-500"></i> Licensed Practitioner</div>
-            <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="heart" class="w-4 h-4 text-rose-500"></i> Gentle &amp; Caring</div>
-            <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="book-open" class="w-4 h-4 text-brand-500"></i> Continuous Learner</div>
+          <div class="flex flex-wrap gap-3 mt-5">
+            <span class="tag bg-teal-50 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300"><i data-lucide="badge-check" class="w-3.5 h-3.5 mr-1"></i>Licensed</span>
+            <span class="tag bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300"><i data-lucide="heart" class="w-3.5 h-3.5 mr-1"></i>Gentle Care</span>
+            <span class="tag bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300"><i data-lucide="book-open" class="w-3.5 h-3.5 mr-1"></i>Continuous Learner</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
-<section id="testimonials" class="py-16 md:py-24 px-4 hero-gradient-light dark:bg-obsidian transition-colors">
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="py-16 md:py-24 px-4 bg-alt transition-colors">
   <div class="max-w-7xl mx-auto">
     <div class="text-center mb-10 reveal">
       <span class="text-xs font-bold tracking-widest uppercase text-brand-500 dark:text-brand-400">Testimonials</span>
@@ -309,146 +354,160 @@ html{scroll-behavior:smooth}
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal" id="testimonialsGrid"></div>
     <div class="flex justify-center gap-3 mt-8 reveal">
-      <button id="testPrev" class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:border-brand-500 transition-colors shadow-sm"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-      <button id="testNext" class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:border-brand-500 transition-colors shadow-sm"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+      <button id="testPrev" class="w-11 h-11 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-600 flex items-center justify-center hover:border-brand-500 dark:hover:border-brand-400 transition-all shadow-sm text-slate-600 dark:text-slate-400"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+      <button id="testNext" class="w-11 h-11 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-600 flex items-center justify-center hover:border-brand-500 dark:hover:border-brand-400 transition-all shadow-sm text-slate-600 dark:text-slate-400"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
     </div>
   </div>
 </section>
-<section id="contact" class="py-16 md:py-24 px-4 bg-white dark:bg-slate-900/50 transition-colors">
+
+<!-- CONTACT -->
+<section id="contact" class="py-16 md:py-24 px-4 bg-section transition-colors">
   <div class="max-w-7xl mx-auto">
     <div class="grid lg:grid-cols-2 gap-10">
       <div class="space-y-6 reveal">
         <span class="text-xs font-bold tracking-widest uppercase text-brand-500 dark:text-brand-400">Get In Touch</span>
         <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Visit Our Clinic</h2>
-        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">We're always here for your pets. Walk in anytime or book an appointment for priority consultation.</p>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">Walk in anytime or book an appointment for priority consultation.</p>
         <div class="space-y-4">
-          <a href="https://www.google.com/maps/search/Manik+Bagh+Road+Hamilton+Road+Indore" target="_blank" rel="noopener" class="glass-card p-4 flex items-start gap-4 hover:-translate-y-0.5 transition-all cursor-pointer block group">
+          <a href="https://www.google.com/maps/search/Manik+Bagh+Road+Hamilton+Road+Indore" target="_blank" rel="noopener" class="glass-card p-4 flex items-start gap-4 hover:-translate-y-0.5 transition-all block group cursor-pointer">
             <div class="w-11 h-11 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-200 dark:group-hover:bg-brand-900/50 transition-colors"><i data-lucide="map-pin" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i></div>
             <div>
-              <p class="font-semibold text-slate-900 dark:text-white text-sm">Clinic Address</p>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">Shop No-1, Mid Town Plaza, Opp. Gurunanak Dharamshala, Manik Bagh Road, Palsikar Colony, Hamilton Road, Indore, MP 452007</p>
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400 mt-2">Get Directions <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+              <p class="font-bold text-slate-900 dark:text-white text-sm">Clinic Address</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Shop No-1, Mid Town Plaza, Opp. Gurunanak Dharamshala, Manik Bagh Road, Palsikar Colony, Hamilton Road, Indore, MP 452007</p>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 dark:text-brand-400 mt-2">Get Directions <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
             </div>
           </a>
-          <a href="tel:+918839967101" class="glass-card p-4 flex items-start gap-4 hover:-translate-y-0.5 transition-all cursor-pointer block group">
+          <a href="tel:+918839967101" class="glass-card p-4 flex items-start gap-4 hover:-translate-y-0.5 transition-all block group cursor-pointer">
             <div class="w-11 h-11 rounded-xl bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center flex-shrink-0 group-hover:bg-teal-200 dark:group-hover:bg-teal-900/50 transition-colors"><i data-lucide="phone" class="w-5 h-5 text-teal-600 dark:text-teal-400"></i></div>
             <div>
-              <p class="font-semibold text-slate-900 dark:text-white text-sm">Call / WhatsApp</p>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">+91 88399 67101</p>
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-teal-600 dark:text-teal-400 mt-2">Call Now <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+              <p class="font-bold text-slate-900 dark:text-white text-sm">Call / WhatsApp</p>
+              <p class="text-lg font-extrabold text-slate-900 dark:text-white mt-1">+91 88399 67101</p>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-teal-600 dark:text-teal-400 mt-2">Call Now <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
             </div>
           </a>
-          <a href="mailto:contact@petsmateclinic.com" class="glass-card p-4 flex items-start gap-4 hover:-translate-y-0.5 transition-all cursor-pointer block group">
+          <a href="mailto:contact@petsmateclinic.com" class="glass-card p-4 flex items-start gap-4 hover:-translate-y-0.5 transition-all block group cursor-pointer">
             <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center flex-shrink-0 group-hover:bg-amber-200 dark:group-hover:bg-amber-900/50 transition-colors"><i data-lucide="mail" class="w-5 h-5 text-amber-600 dark:text-amber-400"></i></div>
             <div>
-              <p class="font-semibold text-slate-900 dark:text-white text-sm">Email Us</p>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">contact@petsmateclinic.com</p>
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 dark:text-amber-400 mt-2">Send Email <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+              <p class="font-bold text-slate-900 dark:text-white text-sm">Email Us</p>
+              <p class="text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">contact@petsmateclinic.com</p>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400 mt-2">Send Email <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
             </div>
           </a>
         </div>
       </div>
-      <div class="space-y-5 reveal" style="transition-delay:0.15s">
-        <div class="glass-card overflow-hidden h-64 md:h-80 rounded-2xl">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3680.2844613367909!2d75.8648987751066!3d22.717543479395266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd02e9bbf723%3A0xa2a7a1d5c5c2e3a8!2sHamilton%20Road%2C%20Indore%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1690000000000" width="100%" height="100%" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full"></iframe>
+      <div class="space-y-5 reveal" style="transition-delay:0.12s">
+        <div class="glass-card overflow-hidden h-64 md:h-80 rounded-[1.5rem]">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3680.28!2d75.8649!3d22.7175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd02e9bbf723%3A0xa2a7a1d5c5c2e3a8!2sHamilton+Road+Indore!5e0!3m2!1sen!2sin" width="100%" height="100%" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
-        <div class="glass-card p-5 bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20">
+        <div class="glass-card p-5" style="background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(13,148,136,0.08))">
           <div class="flex items-center gap-3">
-            <div class="relative flex h-3 w-3"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span></div>
+            <span class="relative flex h-3 w-3"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span></span>
             <div>
-              <p class="font-semibold text-slate-900 dark:text-white text-sm">Clinic Status: <span class="text-emerald-600 dark:text-emerald-400">Open 24/7</span></p>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Emergency &amp; routine care — walk in anytime</p>
+              <p class="font-bold text-slate-900 dark:text-white text-sm">Clinic Status: <span class="text-emerald-600 dark:text-emerald-400">Open 24/7</span></p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Emergency &amp; routine care available anytime</p>
             </div>
           </div>
         </div>
-        <a href="https://wa.me/918839967101?text=Hi%20Dr.%20Rajnish,%20I%20would%20like%20to%20book%20an%20appointment%20for%20my%20pet..." target="_blank" rel="noopener" class="glass-card p-5 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 flex items-center justify-between hover:-translate-y-0.5 transition-all block group">
+        <a href="https://wa.me/918839967101?text=Hi%20Dr.%20Rajnish,%20I%20would%20like%20to%20book%20an%20appointment%20for%20my%20pet..." target="_blank" rel="noopener" class="glass-card p-5 flex items-center justify-between hover:-translate-y-0.5 transition-all block group cursor-pointer" style="background:linear-gradient(135deg,rgba(34,197,94,0.08),rgba(16,185,129,0.08))">
           <div>
-            <p class="font-semibold text-slate-900 dark:text-white text-sm">Book Appointment Instantly</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Click to message us on WhatsApp</p>
+            <p class="font-bold text-slate-900 dark:text-white text-sm">Book Appointment Instantly</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Click to message us on WhatsApp</p>
           </div>
           <div class="w-12 h-12 rounded-full bg-green-500 text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg shadow-green-500/30"><i data-lucide="message-circle" class="w-6 h-6"></i></div>
         </a>
       </div>
     </div>
   </div>
-</section><footer class="py-12 px-4 bg-slate-900 dark:bg-black text-white transition-colors">
+</section><!-- FOOTER -->
+<footer class="py-12 px-4 bg-slate-900 dark:bg-black text-white transition-colors">
   <div class="max-w-7xl mx-auto">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-teal-500 flex items-center justify-center"><i data-lucide="paw-print" class="w-5 h-5 text-white"></i></div>
+        <div class="w-10 h-10 rounded-xl grad-brand flex items-center justify-center"><i data-lucide="paw-print" class="w-5 h-5 text-white"></i></div>
         <div>
           <span class="font-bold text-lg tracking-tight block">Pet's Mate Veterinary Clinic</span>
           <span class="text-xs text-slate-400">Indore, Madhya Pradesh</span>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-6 text-sm text-slate-400">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
         <span>&copy; 2026 Pet's Mate. All rights reserved.</span>
-        <a href="tel:+918839967101" class="flex items-center gap-1.5 hover:text-white transition-colors"><i data-lucide="phone" class="w-3.5 h-3.5"></i> 24/7 Emergency: +91 88399 67101</a>
+        <a href="tel:+918839967101" class="flex items-center gap-1.5 hover:text-white transition-colors"><i data-lucide="phone" class="w-3.5 h-3.5"></i> 24/7: +91 88399 67101</a>
         <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex items-center gap-1.5 hover:text-white transition-colors"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i> Back to Top</button>
       </div>
     </div>
   </div>
 </footer>
+
+<!-- PET DECORATIVE FLOATING ELEMENTS -->
+<div class="fixed bottom-6 right-6 z-40 animate-float hidden md:block">
+  <a href="https://wa.me/918839967101" target="_blank" rel="noopener" class="w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center shadow-2xl shadow-green-500/40 hover:scale-110 transition-transform">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+</div>
+
 <script>
 // ==================== DATA ====================
 const services = [
-  {id:1,name:"Veterinary Consultation",cat:"medical",icon:"stethoscope",color:"brand",desc:"Comprehensive health check-ups, disease diagnosis, and personalized treatment plans for dogs, cats, and small pets.",bullets:["Physical examination","Disease diagnosis","Treatment planning","Preventive care advice"]},
-  {id:2,name:"Parvo & Infectious Disease",cat:"medical",icon:"shield-check",color:"teal",desc:"Specialized Parvo virus treatment with high recovery rates. Expert management of infectious diseases with isolation facilities.",bullets:["Parvo virus treatment","Isolation ward","IV fluid therapy","24/7 monitoring"]},
-  {id:3,name:"Major & Minor Surgery",cat:"surgery",icon:"scissors",color:"brand",desc:"Sterile OT for spay/neuter, tumor removal, fracture repair, and emergency surgeries with advanced anesthesia monitoring.",bullets:["Spay & neuter","Tumor removal","Fracture repair","Emergency surgery"]},
-  {id:4,name:"Pet Diagnostics & Blood Tests",cat:"medical",icon:"microscope",color:"teal",desc:"In-house lab with digital X-Ray, hematology, biochemistry, and rapid test kits for accurate same-day results.",bullets:["Digital X-Ray","Blood chemistry","Hematology","Rapid test kits"]},
-  {id:5,name:"Pet Grooming & Hygiene",cat:"wellness",icon:"sparkles",color:"amber",desc:"Professional grooming services including bathing, haircuts, nail trimming, ear cleaning, and de-shedding treatments.",bullets:["Bath & haircut","Nail trimming","Ear cleaning","Skin care"]},
-  {id:6,name:"Vaccination & Preventive Care",cat:"wellness",icon:"syringe",color:"amber",desc:"Complete vaccination schedules, deworming, flea/tick prevention, and annual wellness exams to keep your pet healthy.",bullets:["Core vaccinations","Deworming","Flea & tick control","Wellness exams"]}
+  {id:1,name:"Veterinary Consultation",cat:"medical",icon:"stethoscope",color:"brand",desc:"Comprehensive health check-ups, disease diagnosis, and personalized treatment plans for dogs, cats, and small pets.",bullets:["Physical examination","Disease diagnosis","Treatment planning","Preventive care"]},
+  {id:2,name:"Parvo &amp; Infectious Disease",cat:"medical",icon:"shield-check",color:"teal",desc:"Specialized Parvo virus treatment with high recovery rates. Expert management of infectious diseases with isolation facilities.",bullets:["Parvo virus treatment","Isolation ward","IV fluid therapy","24/7 monitoring"]},
+  {id:3,name:"Major &amp; Minor Surgery",cat:"surgery",icon:"scissors",color:"brand",desc:"Sterile OT for spay/neuter, tumor removal, fracture repair, and emergency surgeries with advanced anesthesia monitoring.",bullets:["Spay &amp; neuter","Tumor removal","Fracture repair","Emergency surgery"]},
+  {id:4,name:"Pet Diagnostics &amp; Blood Tests",cat:"medical",icon:"microscope",color:"teal",desc:"In-house lab with digital X-Ray, hematology, biochemistry, and rapid test kits for accurate same-day results.",bullets:["Digital X-Ray","Blood chemistry","Hematology","Rapid test kits"]},
+  {id:5,name:"Pet Grooming &amp; Hygiene",cat:"wellness",icon:"sparkles",color:"amber",desc:"Professional grooming including bathing, haircuts, nail trimming, ear cleaning, and de-shedding treatments.",bullets:["Bath &amp; haircut","Nail trimming","Ear cleaning","Skin care"]},
+  {id:6,name:"Vaccination &amp; Preventive Care",cat:"wellness",icon:"syringe",color:"amber",desc:"Complete vaccination schedules, deworming, flea/tick prevention, and annual wellness exams for healthy pets.",bullets:["Core vaccinations","Deworming","Flea &amp; tick control","Wellness exams"]}
 ];
 
 const testimonials = [
   {name:"Priya Sharma",pet:"Max (Golden Retriever)",stars:5,text:"Dr. Rajnish saved my Max from severe Parvo when other clinics had given up. His round-the-clock care and gentle nature brought Max back to life. Forever grateful!",date:"3 months ago"},
   {name:"Rahul Patel",pet:"Whiskey (Indie)",stars:5,text:"The most polite and knowledgeable vet in Indore. My indie dog needed emergency surgery and Dr. Rajnish handled it with such precision. Recovery was smooth and fast.",date:"1 month ago"},
   {name:"Anjali Verma",pet:"Milo (Persian Cat)",stars:5,text:"Finally found a vet who truly understands cats! Dr. Rajnish diagnosed Milo's condition accurately when three other vets couldn't. Affordable treatment and genuine care.",date:"2 weeks ago"},
-  {name:"Vikram Singh",pet:"Tyson (Rottweiler)",stars:5,text:"Best vet clinic in Hamilton Road area. Clean facility, modern equipment, and most importantly — a doctor who actually listens. Tyson's ear infection cleared up in days.",date:"1 month ago"},
-  {name:"Neha Joshi",pet:"Cookie (Beagle)",stars:5,text:"Dr. Rajnish's Parvo treatment protocol is exceptional. Cookie was critical but recovered fully within a week. Transparent pricing, no hidden charges. Highly recommended clinic!",date:"2 months ago"},
-  {name:"Amit Kumar",pet:"Simba (Labrador)",stars:5,text:"24/7 availability is a lifesaver. Late night emergency and the doctor was there within minutes. Professional, clean, and genuinely caring — everything you want in a vet.",date:"3 weeks ago"}
+  {name:"Vikram Singh",pet:"Tyson (Rottweiler)",stars:5,text:"Best vet clinic in Hamilton Road area. Clean facility, modern equipment, and most importantly \u2014 a doctor who actually listens. Tyson's ear infection cleared up in days.",date:"1 month ago"},
+  {name:"Neha Joshi",pet:"Cookie (Beagle)",stars:5,text:"Dr. Rajnish's Parvo treatment is exceptional. Cookie was critical but recovered fully within a week. Transparent pricing, no hidden charges. Highly recommended!",date:"2 months ago"},
+  {name:"Amit Kumar",pet:"Simba (Labrador)",stars:5,text:"24/7 availability is a lifesaver. Late night emergency and the doctor was there within minutes. Professional, clean, and genuinely caring \u2014 everything you want in a vet.",date:"3 weeks ago"}
 ];
 
-// ==================== RENDER FUNCTIONS ====================
-function renderServices(filter='all'){
-  const grid=document.getElementById('servicesGrid');
-  const filtered=filter==='all'?services:services.filter(s=>s.cat===filter);
-  grid.innerHTML=filtered.map(s=>`
-    <div class="glass-card p-6 service-card hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
-      <div class="w-13 h-13 rounded-2xl bg-gradient-to-br ${s.color==='brand'?'from-brand-500 to-brand-600 shadow-brand-500/20':s.color==='teal'?'from-teal-500 to-teal-600 shadow-teal-500/20':'from-amber-500 to-amber-600 shadow-amber-500/20'} flex items-center justify-center mb-5 shadow-lg svc-icon">
-        <i data-lucide="${s.icon}" class="w-7 h-7 text-white"></i>
-      </div>
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${s.name}</h3>
-      <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${s.desc}</p>
-      <ul class="space-y-1.5 mb-5">
-        ${s.bullets.map(b=>`<li class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-teal-500 flex-shrink-0"></i>${b}</li>`).join('')}
-      </ul>
-      <a href="https://wa.me/918839967101?text=Hi%20Dr.%20Rajnish,%20I'm%20interested%20in%20${encodeURIComponent(s.name)}%20for%20my%20pet..." target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 transition-colors">
-        Book This Service <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-      </a>
-    </div>
-  `).join('');
+// ==================== RENDER ====================
+function renderServices(filter){
+  filter = filter || 'all';
+  var grid = document.getElementById('servicesGrid');
+  var items = filter === 'all' ? services : services.filter(function(s){return s.cat === filter;});
+  grid.innerHTML = items.map(function(s){
+    var colorClasses = s.color === 'brand' ? 'grad-brand glow-brand' : s.color === 'teal' ? 'grad-teal glow-teal' : 'grad-amber glow-amber';
+    return '<div class="glass-card p-6 service-card group cursor-pointer">'+
+      '<div class="w-14 h-14 rounded-2xl '+colorClasses+' flex items-center justify-center mb-5 svc-icon-wrap">'+
+        '<i data-lucide="'+s.icon+'" class="w-7 h-7 text-white"></i>'+
+      '</div>'+
+      '<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">'+s.name+'</h3>'+
+      '<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">'+s.desc+'</p>'+
+      '<ul class="space-y-1.5 mb-5">'+
+        s.bullets.map(function(b){return '<li class="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400"><div class="w-4 h-4 rounded-full bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-2.5 h-2.5 text-teal-600 dark:text-teal-400"></i></div>'+b+'</li>';}).join('')+
+      '</ul>'+
+      '<a href="https://wa.me/918839967101?text=Hi%20Dr.%20Rajnish,%20I\'m%20interested%20in%20'+encodeURIComponent(s.name)+'%20for%20my%20pet..." target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-bold text-brand-600 dark:text-brand-400 hover:text-brand-700 transition-colors">Book This Service <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>'+
+    '</div>';
+  }).join('');
   lucide.createIcons();
 }
 
-function renderTestimonials(page=0){
-  const grid=document.getElementById('testimonialsGrid');
-  const perPage=3;
-  const start=page*perPage;
-  const items=testimonials.slice(start,start+perPage);
-  grid.innerHTML=items.map(t=>`
-    <div class="glass-card p-6 flex flex-col">
-      <div class="flex items-center gap-1 text-amber-500 mb-3">${'<i data-lucide="star" class="w-4 h-4 fill-current"></i>'.repeat(t.stars)}</div>
-      <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1 mb-4">"${t.text}"</p>
-      <div class="flex items-center gap-3 pt-3 border-t dark:border-slate-700">
-        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-teal-400 flex items-center justify-center text-white text-xs font-bold">${t.name.charAt(0)}</div>
-        <div>
-          <p class="text-sm font-semibold text-slate-900 dark:text-white">${t.name}</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400">${t.pet} — ${t.date}</p>
-        </div>
-      </div>
-    </div>
-  `).join('');
+function renderTestimonials(page){
+  page = page || 0;
+  var grid = document.getElementById('testimonialsGrid');
+  var perPage = 3;
+  var start = page * perPage;
+  var items = testimonials.slice(start, start + perPage);
+  grid.innerHTML = items.map(function(t){
+    var starsHtml = '';
+    for(var i=0;i<t.stars;i++) starsHtml += '<i data-lucide="star" class="w-4 h-4 fill-current"></i>';
+    return '<div class="glass-card p-6 flex flex-col">'+
+      '<div class="flex items-center gap-1 text-amber-500 mb-3">'+starsHtml+'</div>'+
+      '<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1 mb-4 italic">\"'+t.text+'\"</p>'+
+      '<div class="flex items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-700">'+
+        '<div class="w-10 h-10 rounded-full grad-brand flex items-center justify-center text-white text-sm font-bold flex-shrink-0">'+t.name.charAt(0)+'</div>'+
+        '<div>'+
+          '<p class="text-sm font-bold text-slate-900 dark:text-white">'+t.name+'</p>'+
+          '<p class="text-xs text-slate-500 dark:text-slate-400">'+t.pet+' &mdash; '+t.date+'</p>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
   lucide.createIcons();
 }
 
@@ -457,73 +516,91 @@ renderServices();
 renderTestimonials(0);
 
 // ==================== SERVICE FILTERS ====================
-document.getElementById('serviceFilters').addEventListener('click',e=>{
-  const btn=e.target.closest('.filter-btn');
+document.getElementById('serviceFilters').addEventListener('click', function(e){
+  var btn = e.target.closest('.filter-btn');
   if(!btn) return;
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('filter-active'));
+  var allBtns = document.querySelectorAll('.filter-btn');
+  for(var i=0;i<allBtns.length;i++) allBtns[i].classList.remove('filter-active');
   btn.classList.add('filter-active');
   renderServices(btn.dataset.filter);
 });
 
 // ==================== TESTIMONIAL PAGINATION ====================
-let testPage=0;
-const maxPage=Math.ceil(testimonials.length/3)-1;
-document.getElementById('testNext').addEventListener('click',()=>{
-  testPage=testPage<maxPage?testPage+1:0;
+var testPage = 0;
+var maxPage = Math.ceil(testimonials.length / 3) - 1;
+document.getElementById('testNext').addEventListener('click', function(){
+  testPage = testPage < maxPage ? testPage + 1 : 0;
   renderTestimonials(testPage);
 });
-document.getElementById('testPrev').addEventListener('click',()=>{
-  testPage=testPage>0?testPage-1:maxPage;
+document.getElementById('testPrev').addEventListener('click', function(){
+  testPage = testPage > 0 ? testPage - 1 : maxPage;
   renderTestimonials(testPage);
 });
 
 // ==================== DARK MODE ====================
-const themeToggle=document.getElementById('themeToggle');
-const html=document.documentElement;
-const savedTheme=localStorage.getItem('theme');
-if(savedTheme==='dark'||(!savedTheme&&window.matchMedia('(prefers-color-scheme:dark)').matches)){html.classList.add('dark')}
-themeToggle.addEventListener('click',()=>{
-  html.classList.toggle('dark');
-  localStorage.setItem('theme',html.classList.contains('dark')?'dark':'light');
-});
+(function(){
+  var html = document.documentElement;
+  var saved = localStorage.getItem('theme');
+  if(saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme:dark)').matches)){
+    html.classList.add('dark');
+  }
+  document.getElementById('themeToggle').addEventListener('click', function(){
+    html.classList.toggle('dark');
+    localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+  });
+})();
 
 // ==================== MOBILE DRAWER ====================
-const drawer=document.getElementById('mobileDrawer');
-const overlay=document.getElementById('drawerOverlay');
-function openDrawer(){drawer.classList.remove('hidden')}
-function closeDrawer(){drawer.classList.add('hidden')}
-document.getElementById('mobileMenuBtn').addEventListener('click',openDrawer);
-document.getElementById('closeDrawer').addEventListener('click',closeDrawer);
-overlay.addEventListener('click',closeDrawer);
-document.querySelectorAll('.drawer-link').forEach(l=>l.addEventListener('click',closeDrawer));
+(function(){
+  var drawer = document.getElementById('mobileDrawer');
+  var overlay = document.getElementById('drawerOverlay');
+  function open(){ drawer.classList.remove('hidden'); }
+  function close(){ drawer.classList.add('hidden'); }
+  document.getElementById('mobileMenuBtn').addEventListener('click', open);
+  document.getElementById('closeDrawer').addEventListener('click', close);
+  overlay.addEventListener('click', close);
+  var links = document.querySelectorAll('.drawer-link');
+  for(var i=0;i<links.length;i++) links[i].addEventListener('click', close);
+})();
 
 // ==================== SCROLL REVEAL ====================
-const observer=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})
-},{threshold:0.15,rootMargin:'0px 0px -50px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+(function(){
+  var observer = new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      if(entries[i].isIntersecting) entries[i].target.classList.add('visible');
+    }
+  }, {threshold:0.1, rootMargin:'0px 0px -30px 0px'});
+  var els = document.querySelectorAll('.reveal');
+  for(var i=0;i<els.length;i++) observer.observe(els[i]);
+})();
 
-// ==================== HEADER SCROLL SHADOW ====================
-const header=document.querySelector('header');
-window.addEventListener('scroll',()=>{
-  if(window.scrollY>10){header.style.boxShadow='0 4px 24px rgba(0,0,0,0.1)'}
-  else{header.style.boxShadow='0 8px 32px var(--glass-shadow)'}
-});
-
-// ==================== ACTIVE NAV LINK ====================
-const sections=document.querySelectorAll('section[id]');
-window.addEventListener('scroll',()=>{
-  let current='';
-  sections.forEach(s=>{
-    if(window.scrollY>=s.offsetTop-200){current=s.getAttribute('id')}
+// ==================== HEADER SHADOW ON SCROLL ====================
+(function(){
+  var header = document.querySelector('header');
+  window.addEventListener('scroll', function(){
+    header.style.boxShadow = window.scrollY > 10 ? '0 4px 32px rgba(0,0,0,0.12)' : '';
   });
-  document.querySelectorAll('nav a').forEach(a=>{
-    a.classList.remove('text-brand-600','dark:text-brand-400');
-    if(a.getAttribute('href')==='#'+current){
-      a.classList.add('text-brand-600','dark:text-brand-400');
+})();
+
+// ==================== ACTIVE NAV ====================
+(function(){
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('nav a[href^="#"]');
+  window.addEventListener('scroll', function(){
+    var current = '';
+    for(var i=0;i<sections.length;i++){
+      if(window.scrollY >= sections[i].offsetTop - 250){
+        current = sections[i].getAttribute('id');
+      }
+    }
+    for(var i=0;i<navLinks.length;i++){
+      navLinks[i].classList.remove('text-brand-600','dark:text-brand-400','bg-brand-50','dark:bg-brand-900/30');
+      if(navLinks[i].getAttribute('href') === '#' + current){
+        navLinks[i].classList.add('text-brand-600','dark:text-brand-400','bg-brand-50','dark:bg-brand-900/30');
+      }
     }
   });
-});
+})();
 
 // ==================== LUCIDE INIT ====================
 lucide.createIcons();
