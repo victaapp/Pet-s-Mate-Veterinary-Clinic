@@ -1,0 +1,5 @@
+# Hatchable project manifest. This file marks the folder as a
+# Hatchable project and declares the services it uses.
+# Reference: https://hatchable.com/docs/developers/config
+name = "Pet's Mate Veterinary Clinic"
+description = "Modern single-page web application for Pet's Mate Veterinary Clinic in Indore, MP. Features glassmorphism design, dark mode, bento grid layouts, service booking via WhatsApp, and 24/7 emergency contact."
